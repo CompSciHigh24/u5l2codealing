@@ -25,12 +25,14 @@ app.use((req, res, next) => {
 // create a route hanlder for /friend that returns someone at your table using their name
 
 async function startServer() {
-  // before you run your code, uncomment the following and add your info
-    // await new ...({...}).save();
-
+  
+  // In the SRV string, after the .net/ add myClass (e.g. ...mongodb.net/myClass?appName...)
   await mongoose.connect(
-    "..."
+    "mongodb+srv://SE12:CSH2026@cluster12.3ffmh.mongodb.net/mC?appName=Cluster12"
   );
+
+  // before you run your code, uncomment the following and add your info, then the info of a friend
+  //   await new ...({...}).save();
 
   app.listen(3000, () => {
     console.log(`Server is running!`);
